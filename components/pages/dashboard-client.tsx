@@ -7,7 +7,6 @@ import { formatDate, formatScore } from "@/lib/utils";
 import { StatCard } from "@/components/StatCard";
 import {
   EmptyBlock,
-  ErrorBlock,
   LoadingBlock,
 } from "@/components/ui/status-block";
 import { cn } from "@/lib/utils";
@@ -334,7 +333,7 @@ export function DashboardClient() {
                           </div>
                         </div>
                         <p className="text-sm font-bold text-slate-500 leading-relaxed italic border-l-4 border-utvt-gold/20 pl-6 py-2">
-                          "{item.comentarioGeneral}"
+                          &ldquo;{item.comentarioGeneral}&rdquo;
                         </p>
                       </div>
                     </div>

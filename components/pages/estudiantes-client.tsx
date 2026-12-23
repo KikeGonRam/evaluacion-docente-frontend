@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { EstudianteForm } from "@/components/forms/estudiante-form";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
-  EmptyBlock,
   ErrorBlock,
   LoadingBlock,
 } from "@/components/ui/status-block";
@@ -13,7 +12,6 @@ import { EstudianteCard } from "@/components/EstudianteCard";
 import { api, getErrorMessage } from "@/lib/api";
 import type { EstudianteDTO, EstudianteRequestDTO } from "@/lib/types";
 import { useResource } from "@/hooks/use-resource";
-import { cn } from "@/lib/utils";
 
 import { ActionFeedback, type FeedbackType } from "@/components/ActionFeedback";
 
@@ -21,7 +19,6 @@ export function EstudiantesClient() {
   const estudiantes = useResource(api.estudiantes.getAll);
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<EstudianteDTO | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [pendingDelete, setPendingDelete] = useState<EstudianteDTO | null>(null);
   const [feedback, setFeedback] = useState<{
@@ -30,7 +27,6 @@ export function EstudiantesClient() {
   } | null>(null);
 
   async function handleSubmit(values: EstudianteRequestDTO) {
-    setIsSaving(true);
     try {
       if (editing) {
         await api.estudiantes.update(editing.id, values);
@@ -50,8 +46,6 @@ export function EstudiantesClient() {
     } catch (error) {
       setFeedback({ type: "error", message: getErrorMessage(error) });
       throw error;
-    } finally {
-      setIsSaving(false);
     }
   }
 
@@ -116,6 +110,7 @@ export function EstudiantesClient() {
               {editing ? "Actualizar Alumno" : "Nuevo Alumno"}
             </h3>
             <EstudianteForm
+              key={editing?.id ?? "nuevo"}
               initialValue={editing}
               onSubmit={handleSubmit}
               onCancelEdit={() => setEditing(null)}

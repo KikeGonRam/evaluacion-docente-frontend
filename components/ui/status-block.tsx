@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 
 export function LoadingBlock({ label = "Sincronizando..." }: { label?: string }) {
   return (

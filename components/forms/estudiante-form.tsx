@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
@@ -20,23 +20,15 @@ export function EstudianteForm({
   onCancelEdit?: () => void;
 }) {
   const [values, setValues] = useState<EstudianteRequestDTO>({
-    nombre: "",
-    matricula: "",
-    email: "",
+    nombre: initialValue?.nombre ?? "",
+    matricula: initialValue?.matricula ?? "",
+    email: initialValue?.email ?? "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof EstudianteRequestDTO, string>>>(
     {},
   );
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setValues({
-      nombre: initialValue?.nombre ?? "",
-      matricula: initialValue?.matricula ?? "",
-      email: initialValue?.email ?? "",
-    });
-  }, [initialValue]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
