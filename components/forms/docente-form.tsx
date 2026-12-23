@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
@@ -18,23 +18,15 @@ interface Props {
 
 export function DocenteForm({ initialValue, onSubmit, onCancelEdit }: Props) {
   const [values, setValues] = useState<DocenteRequestDTO>({
-    nombre: "",
-    materia: "",
-    email: "",
+    nombre: initialValue?.nombre ?? "",
+    materia: initialValue?.materia ?? "",
+    email: initialValue?.email ?? "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof DocenteRequestDTO, string>>>(
     {},
   );
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setValues({
-      nombre: initialValue?.nombre ?? "",
-      materia: initialValue?.materia ?? "",
-      email: initialValue?.email ?? "",
-    });
-  }, [initialValue]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

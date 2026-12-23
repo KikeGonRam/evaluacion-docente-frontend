@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { EvaluacionForm } from "@/components/forms/evaluacion-form";
-import { Button } from "@/components/ui/button";
-import { Alert } from "@/components/ui/alert";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   EmptyBlock,
@@ -219,7 +217,7 @@ export function EvaluacionesClient() {
                           {row.cuestionario?.titulo ?? `Instrumento #${row.cuestionarioId}`}
                         </span>
                         <p className="line-clamp-2 text-xs font-bold text-slate-600 leading-relaxed italic bg-slate-50 p-3 rounded-xl border-l-4 border-utvt-gold/30">
-                          "{row.comentarioGeneral}"
+                          &ldquo;{row.comentarioGeneral}&rdquo;
                         </p>
                       </div>
                     ),

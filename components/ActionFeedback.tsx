@@ -5,6 +5,18 @@ import { cn } from "@/lib/utils";
 
 export type FeedbackType = "success" | "error" | null;
 
+const AUTO_CLOSE_MS = 4000;
+const FADE_OUT_MS = 500;
+
+// Posiciones fijas del confeti: evita llamar a Math.random() durante el render.
+const CONFETTI = [
+  { left: 12, delay: 0.05 },
+  { left: 31, delay: 0.3 },
+  { left: 50, delay: 0.15 },
+  { left: 69, delay: 0.4 },
+  { left: 88, delay: 0.2 },
+];
+
 interface ActionFeedbackProps {
   type: FeedbackType;
   message: string;
@@ -14,16 +26,29 @@ interface ActionFeedbackProps {
 export function ActionFeedback({ type, message, onClose }: ActionFeedbackProps) {
   const [isVisible, setIsVisible] = useState(false);
 
+  // Se muestra con una animacion de entrada y se cierra solo a los 4 segundos.
+  // La animacion de salida dura 500 ms antes de avisar al padre con onClose.
   useEffect(() => {
-    if (type) {
-      setIsVisible(true);
-      const timer = setTimeout(() => {
-        setIsVisible(false);
-        setTimeout(onClose, 500); // Wait for fade out animation
-      }, 4000);
-      return () => clearTimeout(timer);
-    }
+    if (!type) return;
+
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => setIsVisible(true));
+    const hideTimer = setTimeout(() => {
+      setIsVisible(false);
+      closeTimer = setTimeout(onClose, FADE_OUT_MS);
+    }, AUTO_CLOSE_MS);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(hideTimer);
+      clearTimeout(closeTimer);
+    };
   }, [type, onClose]);
+
+  function dismiss() {
+    setIsVisible(false);
+    setTimeout(onClose, FADE_OUT_MS);
+  }
 
   if (!type) return null;
 
@@ -59,12 +84,12 @@ export function ActionFeedback({ type, message, onClose }: ActionFeedbackProps) 
             {type === "success" ? "¡Operación Exitosa!" : "Aviso del Sistema"}
           </h4>
           <p className="text-sm font-bold text-slate-500 leading-relaxed italic px-4">
-            "{message}"
+            &ldquo;{message}&rdquo;
           </p>
         </div>
 
         <button 
-          onClick={() => setIsVisible(false)}
+          onClick={dismiss}
           className={cn(
             "mt-8 w-full rounded-2xl py-4 text-[10px] font-black uppercase tracking-[0.3em] transition-all active:scale-95",
             type === "success" 
@@ -76,11 +101,11 @@ export function ActionFeedback({ type, message, onClose }: ActionFeedbackProps) 
         </button>
 
         {/* Mini Confetti para éxito */}
-        {type === "success" && [1,2,3,4,5].map(i => (
+        {type === "success" && CONFETTI.map((piece, i) => (
           <div key={i} className="confetti" style={{ 
-            left: `${Math.random() * 100}%`, 
-            animationDelay: `${Math.random() * 0.5}s`,
-            backgroundColor: i % 2 === 0 ? '#C9A84C' : '#00A85A'
+            left: `${piece.left}%`, 
+            animationDelay: `${piece.delay}s`,
+            backgroundColor: i % 2 === 1 ? '#C9A84C' : '#00A85A'
           }}></div>
         ))}
       </div>

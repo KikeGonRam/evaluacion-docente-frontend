@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { CuestionarioForm } from "@/components/forms/cuestionario-form";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
-  EmptyBlock,
   ErrorBlock,
   LoadingBlock,
 } from "@/components/ui/status-block";
@@ -124,6 +123,7 @@ export function CuestionariosClient() {
               {editing ? "Actualizar Instrumento" : "Configurar Nuevo"}
             </h3>
             <CuestionarioForm
+              key={editing?.id ?? "nuevo"}
               initialValue={editing}
               onSubmit={handleSubmit}
               onCancelEdit={() => setEditing(null)}

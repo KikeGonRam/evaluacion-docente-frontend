@@ -1,13 +1,12 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { getErrorMessage } from "@/lib/api";
 import type { CuestionarioDTO, CuestionarioRequestDTO } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 function normalizePreguntas(values: string[]) {
   return values.map((item) => item.trim()).filter(Boolean);
@@ -22,16 +21,11 @@ export function CuestionarioForm({
   onSubmit: (values: CuestionarioRequestDTO) => Promise<void>;
   onCancelEdit?: () => void;
 }) {
-  const [titulo, setTitulo] = useState("");
-  const [preguntas, setPreguntas] = useState<string[]>(["", "", ""]);
+  const [titulo, setTitulo] = useState(initialValue?.titulo ?? "");
+  const [preguntas, setPreguntas] = useState<string[]>(initialValue?.preguntas ?? ["", "", ""]);
   const [error, setError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setTitulo(initialValue?.titulo ?? "");
-    setPreguntas(initialValue?.preguntas ?? ["", "", ""]);
-  }, [initialValue]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
